@@ -14,8 +14,6 @@ keymap("n", "<C-j>", "<cmd> TmuxNavigateDown<CR>", opts)
 keymap("n", "<C-k>", "<cmd> TmuxNavigateUp<CR>", opts)
 keymap("n", "<C-l>", "<cmd> TmuxNavigateRight<CR>", opts)
 
-keymap("n", "<leader>e", ":NvimTreeToggle<cr>", opts)
-
 -- Resize with arrows
 keymap("n", "<C-Up>", ":resize +2<CR>", opts)
 keymap("n", "<C-Down>", ":resize -2<CR>", opts)
@@ -43,11 +41,9 @@ keymap("n", "9", "9gt", opts)
 -- Visual --
 -- Stay in indent mode
 keymap("x", "<", "<gv", opts)
-keymap("v", ">", ">gv", opts)
+keymap("x", ">", ">gv", opts)
 
--- Move text up and down
-keymap("x", "<A-j>", ":m .+1<CR>==", opts)
-keymap("x", "<A-k>", ":m .-2<CR>==", opts)
+-- Paste over selection without yanking it
 keymap("x", "p", '"_dP', opts)
 
 -- Visual Block --

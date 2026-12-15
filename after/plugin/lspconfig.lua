@@ -1,5 +1,37 @@
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities.textDocument.completion.completionItem.snippetSupport = true
+-- completion capabilities are added to every server by blink.cmp
+
+vim.diagnostic.config({
+	virtual_text = true,
+	signs = {
+		text = {
+			[vim.diagnostic.severity.ERROR] = "",
+			[vim.diagnostic.severity.WARN] = "",
+			[vim.diagnostic.severity.HINT] = "",
+			[vim.diagnostic.severity.INFO] = "",
+		},
+	},
+	update_in_insert = true,
+	underline = false,
+	severity_sort = true,
+	float = {
+		focusable = true,
+		style = "minimal",
+		border = "none",
+		source = true,
+		header = "",
+		prefix = function(diagnostic)
+			local severity_hl_map = {
+				-- TODO: custom hl groups here
+				[vim.diagnostic.severity.ERROR] = "Exception",
+				[vim.diagnostic.severity.WARN] = "Type",
+				[vim.diagnostic.severity.INFO] = "Include",
+				[vim.diagnostic.severity.HINT] = "Character",
+			}
+			return " ", severity_hl_map[diagnostic.severity]
+		end,
+	},
+})
+
 local lspconfig = vim.lsp.config
 
 vim.lsp.enable("copilot")
@@ -39,7 +71,6 @@ vim.lsp.enable("lua_ls")
 -- \__ \\ V /  __/ | ||  __/
 -- |___/ \_/ \___|_|\__\___|
 
-lspconfig("svelte", {})
 vim.lsp.enable("svelte")
 
 --    _
@@ -49,9 +80,6 @@ vim.lsp.enable("svelte")
 --  _/ |___/\___/|_| |_|
 -- |__/
 
-lspconfig("jsonls", {
-	capabilities = capabilities,
-})
 vim.lsp.enable("jsonls")
 
 --  _                                   _       _
@@ -61,7 +89,6 @@ vim.lsp.enable("jsonls")
 --  \__|\__, | .__/ \___||___/\___|_|  |_| .__/ \__|
 --      |___/|_|                         |_|
 
-lspconfig("ts_ls", capabilities)
 vim.lsp.enable("ts_ls")
 
 --   __ _  ___
@@ -70,7 +97,6 @@ vim.lsp.enable("ts_ls")
 --  \__, |\___/
 --  |___/
 
-lspconfig("gopls", capabilities)
 vim.lsp.enable("gopls")
 
 --                 _
@@ -113,13 +139,18 @@ vim.lsp.enable("clangd")
 --  \__|\__, | .__/ \___/|___/
 --      |___/|_|
 
-lspconfig("typos_lsp", capabilities)
 vim.lsp.enable("typos_lsp")
 
--- -- Global mappings.
--- -- See `:help vim.diagnostic.*` for documentation on any of the below functions
+-- Global mappings.
+-- See `:help vim.diagnostic.*` for documentation on any of the below functions
 vim.keymap.set("n", "gl", vim.diagnostic.open_float)
-vim.keymap.set("n", "[d", vim.diagnostic.goto_prev)
-vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
+vim.keymap.set("n", "[d", function()
+	vim.diagnostic.jump({ count = -1, float = true })
+end)
+vim.keymap.set("n", "]d", function()
+	vim.diagnostic.jump({ count = 1, float = true })
+end)
 vim.keymap.set("n", "<space>q", vim.diagnostic.setloclist)
-vim.keymap.set("n", "K", vim.lsp.buf.hover)
+vim.keymap.set("n", "K", function()
+	vim.lsp.buf.hover({ border = "none" })
+end)

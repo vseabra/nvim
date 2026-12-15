@@ -40,8 +40,6 @@ local options = {
   showcmd= false,
 }
 
-local vim = vim
-
 for k, v in pairs(options) do
   vim.opt[k] = v
 end

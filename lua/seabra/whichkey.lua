@@ -2,6 +2,7 @@ local wk = require("which-key")
 
 wk.add({
 	{ "<leader>c", "<cmd>Bwipeout!<cr>", desc = "close buffer" },
+	{ "<leader>e", "<cmd>NvimTreeToggle<cr>", desc = "file browser" },
 	{ "<leader>d", group = "debugger" },
 	{ "<leader>dr", "<cmd>lua require('dapui').open({reset = true})<cr>", desc = "reset ui" },
 	{ "<leader>ds", "<cmd>DapContinue<cr>", desc = "start/continue" },
@@ -17,7 +18,6 @@ wk.add({
 	{ "<leader>lf", "<cmd>lua require('conform').format()<cr>", desc = "format document" },
 	{ "<leader>li", "<cmd>lua vim.lsp.buf.implementation()<cr>", desc = "go to implementation" },
 	{ "<leader>lr", "<cmd>lua vim.lsp.buf.rename()<cr>", desc = "rename symbol" },
-	{ "<leader>r", "<cmd>NvimTreeToggle<cr>", desc = "file_browser" },
 	{ "<leader>s", group = "search" },
 	{ "<leader>sc", "<cmd>Easypick cargo_commands<cr>", desc = "search cargo command" },
 	{ "<leader>sf", "<cmd>Telescope find_files<cr>", desc = "search file by name" },
@@ -28,7 +28,6 @@ wk.add({
 	{ "<leader>ss", "<cmd>Telescope lsp_workspace_symbols<cr>", desc = "search workspace symbols" },
 	{ "<leader>t", group = "toggles" },
 	{ "<leader>tb", "<cmd>GitBlameToggle<cr>", desc = "git blame" },
-	{ "<leader>td", "<cmd>DBUIToggle<cr>", desc = "database UI" },
 	{ "<leader>tc", "<cmd>Sidekick cli toggle<cr>", desc = "sidekick" },
 	{ "<leader>tt", "<cmd>Trouble diagnostics toggle<cr>", desc = "trouble" },
 })

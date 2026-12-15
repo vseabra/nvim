@@ -1,4 +1,3 @@
-local vim = vim
 -- set conceallevel to 1 for *.norg files
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = "*.norg",
@@ -42,18 +41,6 @@ vim.api.nvim_create_autocmd({ "ModeChanged" }, {
   end,
 })
 
--- attach lsp signature on lsp attach
-vim.api.nvim_create_autocmd({ "LspAttach" }, {
-	callback = function()
-		require("lsp_signature").setup({
-			bind = false,
-			handler_opts = {
-				border = "none",
-			},
-		})
-	end,
-})
-
 -- run linters on save and when leaving insert mode
 vim.api.nvim_create_autocmd({ "InsertLeave", "BufWritePost" }, {
 	callback = function()
@@ -82,6 +69,6 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "BufWritePost" }, {
 
 -- create server pipe
 local pipepath = vim.fn.stdpath("cache") .. "/server.pipe"
-if not vim.loop.fs_stat(pipepath) then
+if not vim.uv.fs_stat(pipepath) then
 	vim.fn.serverstart(pipepath)
 end
