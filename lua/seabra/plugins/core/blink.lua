@@ -26,10 +26,10 @@ return {
         function() -- sidekick next edit suggestion
           return require("sidekick").nes_jump_or_apply()
         end,
-        function() -- if you are using Neovim's native inline completions
-          return vim.lsp.inline_completion.get()
+        function() -- native inline completions (only exists on nvim 0.12+)
+          return vim.lsp.inline_completion ~= nil and vim.lsp.inline_completion.get()
         end,
-        "fallback",
+        "fallback", -- copilot.vim's <Tab> (accept suggestion), else a literal tab
       },
 			["<S-Tab>"] = { "snippet_backward", "fallback" },
 
