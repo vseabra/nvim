@@ -34,8 +34,6 @@ vim.diagnostic.config({
 
 local lspconfig = vim.lsp.config
 
-vim.lsp.enable("copilot")
-
 --  _
 -- | |_   _  __ _
 -- | | | | |/ _` |

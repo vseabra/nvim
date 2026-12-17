@@ -21,16 +21,7 @@ return {
 			["<C-k>"] = { "select_prev", "fallback" },
 			["<PageDown>"] = { "scroll_documentation_down" },
 			["<PageUp>"] = { "scroll_documentation_up" },
-      ["<Tab>"] = {
-        "snippet_forward",
-        function() -- sidekick next edit suggestion
-          return require("sidekick").nes_jump_or_apply()
-        end,
-        function() -- native inline completions (only exists on nvim 0.12+)
-          return vim.lsp.inline_completion ~= nil and vim.lsp.inline_completion.get()
-        end,
-        "fallback", -- copilot.vim's <Tab> (accept suggestion), else a literal tab
-      },
+			["<Tab>"] = { "snippet_forward", "fallback" },
 			["<S-Tab>"] = { "snippet_backward", "fallback" },
 
 		},

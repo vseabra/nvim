@@ -17,7 +17,6 @@ return {
 				"rust-analyzer",
 				"clangd",
 				"typos-lsp",
-				"copilot-language-server",
 				-- linters (plugins/misc/lint.lua); eslint comes from the system
 				"selene",
 				"golangci-lint",

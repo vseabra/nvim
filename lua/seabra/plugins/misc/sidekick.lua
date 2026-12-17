@@ -1,7 +1,8 @@
 return {
   "folke/sidekick.nvim",
   opts = {
-    -- add any options here
+    -- next edit suggestions need the copilot language server; only the cli is used
+    nes = { enabled = false },
     cli = {
       mux = {
         backend = "tmux",
